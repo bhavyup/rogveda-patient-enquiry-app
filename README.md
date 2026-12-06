@@ -44,16 +44,27 @@ Open http://localhost:3000. The admin list is at `/admin`.
 Send Rogveda the live link and the GitHub repo link, as the challenge asks.
 The listing says to submit both links; there is no upload step.
 
+## Admin access
+
+The admin list at `/admin` is behind a passcode: `rogveda-admin`. It stays
+unlocked for the browser session once entered. This is a demo gate, not real
+authentication: the passcode lives in the client code, and real auth needs a
+backend with accounts. Share the passcode with the ROG Health team when you
+submit the links.
+
 ## Honest notes
 
+- **No demo data.** The admin list starts empty and only shows enquiries
+  actually submitted through the patient page. Nothing in it is pre-filled.
 - **Persistence is localStorage.** An enquiry submitted in one browser shows
   up in the admin list in that same browser. That is enough for the challenge
   demo, but it is not a shared database. If you want enquiries visible across
   devices, swap `src/lib/store.ts` for Supabase (free tier) — the pages
   already go through `loadEnquiries` / `addEnquiry` / `setEnquiryStatus`, so
   only that one file changes.
-- **The seed enquiries are demo data.** They show the admin list working.
-  Clear them by clearing the site's localStorage, or leave them — they read
-  as realistic sample data.
+- **Light theme, always.** The app is forced to a light theme
+  (`color-scheme: light`, no dark-mode switch) and every form label and input
+  carries an explicit dark text colour, so the form stays readable in any
+  browser theme.
 - Built with AI tools, as the challenge itself asks. Review the code before
   you submit it: it is yours to change.

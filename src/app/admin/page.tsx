@@ -13,15 +13,23 @@ import {
 
 const FILTERS: ("All" | EnquiryStatus)[] = ["All", "New", "Contacted", "Resolved"];
 
+const ADMIN_PASSCODE = "rogveda-admin";
+
 export default function AdminPage() {
   const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
   const [loaded, setLoaded] = useState(false);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
   const [openId, setOpenId] = useState<string | null>(null);
+  const [unlocked, setUnlocked] = useState(false);
+  const [passcode, setPasscode] = useState("");
+  const [passError, setPassError] = useState("");
 
   useEffect(() => {
     setEnquiries(loadEnquiries());
+    if (window.sessionStorage.getItem("rog-admin-unlocked") === "1") {
+      setUnlocked(true);
+    }
     setLoaded(true);
   }, []);
 
@@ -50,8 +58,55 @@ export default function AdminPage() {
     setEnquiries(setEnquiryStatus(id, status));
   }
 
+  function unlock(e: React.FormEvent) {
+    e.preventDefault();
+    if (passcode === ADMIN_PASSCODE) {
+      window.sessionStorage.setItem("rog-admin-unlocked", "1");
+      setUnlocked(true);
+      setPassError("");
+    } else {
+      setPassError("Wrong passcode. Try again.");
+    }
+  }
+
   if (!loaded) {
     return <p className="text-sm text-slate-500">Loading enquiries…</p>;
+  }
+
+  if (!unlocked) {
+    return (
+      <section className="mx-auto mt-10 max-w-sm rounded-xl bg-white p-6 text-center shadow-sm ring-1 ring-slate-200">
+        <h1 className="text-xl font-bold text-slate-900">Admin — ROG Health</h1>
+        <p className="mt-2 text-sm text-slate-600">
+          This area is for the care team only. Enter the admin passcode to
+          view patient enquiries.
+        </p>
+        <form onSubmit={unlock} className="mt-4 space-y-3">
+          <input
+            type="password"
+            value={passcode}
+            onChange={(e) => setPasscode(e.target.value)}
+            placeholder="Admin passcode"
+            autoComplete="off"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base text-slate-900 outline-none placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+          />
+          {passError && (
+            <p className="text-xs font-medium text-red-600">{passError}</p>
+          )}
+          <button
+            type="submit"
+            className="w-full rounded-lg bg-teal-700 px-4 py-3 text-sm font-semibold text-white hover:bg-teal-800"
+          >
+            Unlock admin
+          </button>
+        </form>
+        <p className="mt-4 text-xs text-slate-500">
+          <a href="/" className="font-semibold text-teal-700 hover:underline">
+            Back to the patient page
+          </a>
+        </p>
+      </section>
+    );
   }
 
   return (
@@ -89,7 +144,7 @@ export default function AdminPage() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search name, phone, symptoms or ID…"
-          className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+          className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 outline-none placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
         />
       </div>
 
@@ -113,7 +168,7 @@ export default function AdminPage() {
 
       {visible.length === 0 ? (
         <p className="mt-6 rounded-xl bg-white p-6 text-center text-sm text-slate-500 shadow-sm ring-1 ring-slate-200">
-          No enquiries match. Try a different search or filter.
+          {enquiries.length === 0 ? "No enquiries yet. New patient enquiries will appear here." : "No enquiries match. Try a different search or filter."}
         </p>
       ) : (
         <ul className="mt-4 space-y-3">
@@ -157,7 +212,7 @@ export default function AdminPage() {
                   onChange={(ev) =>
                     changeStatus(e.id, ev.target.value as EnquiryStatus)
                   }
-                  className="rounded-md border border-slate-300 bg-white px-2 py-1.5 text-sm outline-none focus:border-teal-600"
+                  className="rounded-md border border-slate-300 bg-white px-2 py-1.5 text-sm text-slate-900 outline-none focus:border-teal-600"
                 >
                   <option value="New">New</option>
                   <option value="Contacted">Contacted</option>
@@ -176,15 +231,15 @@ export default function AdminPage() {
                 <dl className="mt-3 space-y-1.5 rounded-lg bg-slate-50 p-3 text-sm">
                   <div className="flex justify-between gap-4">
                     <dt className="text-slate-500">Reference</dt>
-                    <dd className="font-mono font-medium">{e.id}</dd>
+                    <dd className="font-mono font-medium text-slate-900">{e.id}</dd>
                   </div>
                   <div className="flex justify-between gap-4">
                     <dt className="text-slate-500">Submitted</dt>
-                    <dd className="font-medium">{formatSubmitted(e.createdAt)}</dd>
+                    <dd className="font-medium text-slate-900">{formatSubmitted(e.createdAt)}</dd>
                   </div>
                   <div className="flex justify-between gap-4">
                     <dt className="text-slate-500">Preferred slot</dt>
-                    <dd className="font-medium">
+                    <dd className="font-medium text-slate-900">
                       {formatDate(e.preferredDate)} · {e.preferredTime}
                     </dd>
                   </div>

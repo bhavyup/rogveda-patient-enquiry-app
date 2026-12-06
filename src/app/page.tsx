@@ -61,7 +61,7 @@ export default function PatientPage() {
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-100 text-2xl text-emerald-700">
           ✓
         </div>
-        <h1 className="mt-4 text-center text-xl font-bold">
+        <h1 className="mt-4 text-center text-xl font-bold text-slate-900">
           Enquiry received, {submitted.name.split(" ")[0]}.
         </h1>
         <p className="mt-2 text-center text-sm text-slate-600">
@@ -75,15 +75,15 @@ export default function PatientPage() {
         <dl className="mt-5 space-y-2 rounded-lg bg-slate-50 p-4 text-sm">
           <div className="flex justify-between gap-4">
             <dt className="text-slate-500">Preferred date</dt>
-            <dd className="font-medium">{submitted.preferredDate}</dd>
+            <dd className="font-medium text-slate-900">{submitted.preferredDate}</dd>
           </div>
           <div className="flex justify-between gap-4">
             <dt className="text-slate-500">Preferred time</dt>
-            <dd className="font-medium">{submitted.preferredTime}</dd>
+            <dd className="font-medium text-slate-900">{submitted.preferredTime}</dd>
           </div>
           <div className="flex justify-between gap-4">
             <dt className="text-slate-500">Status</dt>
-            <dd className="font-medium">New — awaiting review</dd>
+            <dd className="font-medium text-slate-900">New — awaiting review</dd>
           </div>
         </dl>
         <button
@@ -112,7 +112,7 @@ export default function PatientPage() {
         noValidate
       >
         <div>
-          <label htmlFor="name" className="block text-sm font-semibold">
+          <label htmlFor="name" className="block text-sm font-semibold text-slate-900">
             Full name *
           </label>
           <input
@@ -122,7 +122,7 @@ export default function PatientPage() {
             onChange={(e) => setName(e.target.value)}
             placeholder="e.g. Priya Nair"
             autoComplete="name"
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100 text-slate-900 placeholder:text-slate-400"
           />
           {errors.name && (
             <p className="mt-1 text-xs font-medium text-red-600">{errors.name}</p>
@@ -130,7 +130,7 @@ export default function PatientPage() {
         </div>
 
         <div>
-          <label htmlFor="contact" className="block text-sm font-semibold">
+          <label htmlFor="contact" className="block text-sm font-semibold text-slate-900">
             Phone / WhatsApp number *
           </label>
           <input
@@ -140,7 +140,7 @@ export default function PatientPage() {
             onChange={(e) => setContact(e.target.value)}
             placeholder="e.g. +91 98765 43210"
             autoComplete="tel"
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100 text-slate-900 placeholder:text-slate-400"
           />
           {errors.contact && (
             <p className="mt-1 text-xs font-medium text-red-600">{errors.contact}</p>
@@ -148,7 +148,7 @@ export default function PatientPage() {
         </div>
 
         <div>
-          <label htmlFor="symptoms" className="block text-sm font-semibold">
+          <label htmlFor="symptoms" className="block text-sm font-semibold text-slate-900">
             Symptoms or enquiry *
           </label>
           <textarea
@@ -157,7 +157,7 @@ export default function PatientPage() {
             onChange={(e) => setSymptoms(e.target.value)}
             placeholder="Describe your symptoms, or what you would like to ask the doctor."
             rows={4}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100 text-slate-900 placeholder:text-slate-400"
           />
           {errors.symptoms && (
             <p className="mt-1 text-xs font-medium text-red-600">{errors.symptoms}</p>
@@ -166,7 +166,7 @@ export default function PatientPage() {
 
         <div className="grid gap-5 sm:grid-cols-2">
           <div>
-            <label htmlFor="preferredDate" className="block text-sm font-semibold">
+            <label htmlFor="preferredDate" className="block text-sm font-semibold text-slate-900">
               Preferred date *
             </label>
             <input
@@ -175,7 +175,7 @@ export default function PatientPage() {
               min={today}
               value={preferredDate}
               onChange={(e) => setPreferredDate(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100 text-slate-900 placeholder:text-slate-400"
             />
             {errors.preferredDate && (
               <p className="mt-1 text-xs font-medium text-red-600">{errors.preferredDate}</p>
@@ -183,14 +183,14 @@ export default function PatientPage() {
           </div>
 
           <div>
-            <label htmlFor="preferredTime" className="block text-sm font-semibold">
+            <label htmlFor="preferredTime" className="block text-sm font-semibold text-slate-900">
               Preferred time *
             </label>
             <select
               id="preferredTime"
               value={preferredTime}
               onChange={(e) => setPreferredTime(e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-base outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100 text-slate-900 placeholder:text-slate-400"
             >
               {TIME_SLOTS.map((slot) => (
                 <option key={slot} value={slot}>
