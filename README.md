@@ -52,16 +52,27 @@ authentication: the passcode lives in the client code, and real auth needs a
 backend with accounts. Share the passcode with the ROG Health team when you
 submit the links.
 
+## Data — Supabase
+
+Enquiries live in Supabase, project `rogveda-patient-enquiry` (Mumbai,
+free tier), table `public.enquiries`. Row level security is on, with public
+policies for select, insert and update on the anon key, so any visitor can
+book and the care team can update statuses. The app reads
+`NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` from the
+environment; both are set on the Vercel project for production, preview and
+development. The anon key is a public client key by design; the service_role
+key is never used by the app.
+
 ## Honest notes
 
 - **No demo data.** The admin list starts empty and only shows enquiries
   actually submitted through the patient page. Nothing in it is pre-filled.
-- **Persistence is localStorage.** An enquiry submitted in one browser shows
-  up in the admin list in that same browser. That is enough for the challenge
-  demo, but it is not a shared database. If you want enquiries visible across
-  devices, swap `src/lib/store.ts` for Supabase (free tier) — the pages
-  already go through `loadEnquiries` / `addEnquiry` / `setEnquiryStatus`, so
-  only that one file changes.
+- **Shared storage, still a demo backend.** Every browser reads and writes
+  the same Supabase table, so an enquiry booked on a phone shows up in
+  admin on a laptop. There is no real authentication yet: the admin
+  passcode is a client-side gate, and the anon key can read, insert and
+  update rows by design. A production version would add Supabase Auth for
+  the care team and tighten the policies to signed-in staff only.
 - **Light theme, always.** The app is forced to a light theme
   (`color-scheme: light`, no dark-mode switch) and every form label and input
   carries an explicit dark text colour, so the form stays readable in any

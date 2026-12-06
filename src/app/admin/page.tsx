@@ -21,16 +21,21 @@ export default function AdminPage() {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>("All");
   const [openId, setOpenId] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState("");
   const [unlocked, setUnlocked] = useState(false);
   const [passcode, setPasscode] = useState("");
   const [passError, setPassError] = useState("");
 
   useEffect(() => {
-    setEnquiries(loadEnquiries());
+    loadEnquiries()
+      .then((list) => setEnquiries(list))
+      .catch(() =>
+        setLoadError("Could not load enquiries. Please refresh the page.")
+      )
+      .finally(() => setLoaded(true));
     if (window.sessionStorage.getItem("rog-admin-unlocked") === "1") {
       setUnlocked(true);
     }
-    setLoaded(true);
   }, []);
 
   const counts = useMemo(() => {
@@ -54,8 +59,12 @@ export default function AdminPage() {
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
   }, [enquiries, query, filter]);
 
-  function changeStatus(id: string, status: EnquiryStatus) {
-    setEnquiries(setEnquiryStatus(id, status));
+  async function changeStatus(id: string, status: EnquiryStatus) {
+    try {
+      setEnquiries(await setEnquiryStatus(id, status));
+    } catch {
+      setLoadError("Could not update that enquiry. Please try again.");
+    }
   }
 
   function unlock(e: React.FormEvent) {
@@ -116,6 +125,11 @@ export default function AdminPage() {
         Review patient enquiries, update their status, and follow up by phone
         or WhatsApp.
       </p>
+      {loadError && (
+        <p className="mt-3 rounded-lg bg-red-50 px-3 py-2 text-sm font-medium text-red-700 ring-1 ring-red-200">
+          {loadError}
+        </p>
+      )}
 
       <div className="mt-5 grid grid-cols-4 gap-2 text-center">
         {(

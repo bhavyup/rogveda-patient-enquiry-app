@@ -17,14 +17,16 @@ export default function PatientPage() {
   const [preferredTime, setPreferredTime] = useState(TIME_SLOTS[0]);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState<Enquiry | null>(null);
+  const [submitError, setSubmitError] = useState("");
   const [today, setToday] = useState("");
 
   useEffect(() => {
     setToday(new Date().toISOString().slice(0, 10));
   }, []);
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    setSubmitError("");
     const next: Record<string, string> = {};
     if (!name.trim()) next.name = "Please enter your full name.";
     const digits = contact.replace(/\D/g, "");
@@ -35,14 +37,20 @@ export default function PatientPage() {
     setErrors(next);
     if (Object.keys(next).length > 0) return;
 
-    const entry = addEnquiry({
-      name: name.trim(),
-      contact: contact.trim(),
-      symptoms: symptoms.trim(),
-      preferredDate,
-      preferredTime,
-    });
-    setSubmitted(entry);
+    try {
+      const entry = await addEnquiry({
+        name: name.trim(),
+        contact: contact.trim(),
+        symptoms: symptoms.trim(),
+        preferredDate,
+        preferredTime,
+      });
+      setSubmitted(entry);
+    } catch {
+      setSubmitError(
+        "Could not save your enquiry. Please check your connection and try again."
+      );
+    }
   }
 
   function resetForm() {
@@ -207,6 +215,11 @@ export default function PatientPage() {
         >
           Submit enquiry
         </button>
+        {submitError && (
+          <p className="text-center text-xs font-medium text-red-600">
+            {submitError}
+          </p>
+        )}
         <p className="text-center text-xs text-slate-500">
           Your details are only used to arrange your consultation.
         </p>
