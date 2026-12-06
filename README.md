@@ -1,7 +1,6 @@
 # ROG Health — Patient Enquiry Web App
 
-Built for the Global Rogveda Health Solutions LLP **AI Builder (Tech / AI)**
-48-hour Selection Challenge (applied 6 Dec 2026, Unstop #1845037).
+Built for the Global Rogveda Health Solutions LLP **AI Builder (Tech / AI)**.
 
 ## What it is
 
@@ -39,11 +38,6 @@ Open http://localhost:3000. The admin list is at `/admin`.
    preset: Next.js. No environment variables needed.
 3. Deploy. Vercel gives you the live link.
 
-## Submit
-
-Send Rogveda the live link and the GitHub repo link, as the challenge asks.
-The listing says to submit both links; there is no upload step.
-
 ## Admin access
 
 The admin list at `/admin` is behind a passcode: `rogveda-admin`. It stays
@@ -77,5 +71,3 @@ key is never used by the app.
   (`color-scheme: light`, no dark-mode switch) and every form label and input
   carries an explicit dark text colour, so the form stays readable in any
   browser theme.
-- Built with AI tools, as the challenge itself asks. Review the code before
-  you submit it: it is yours to change.
